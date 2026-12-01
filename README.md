@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" width="128" height="128" alt="ThermoTune's icon: a five-blade fan inside a temperature gauge, lit from blue through amber">
+</p>
+
 # ThermoTune
 
 [![CI](https://github.com/armendu/ThermoTune/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/armendu/ThermoTune/actions/workflows/ci.yml)
@@ -27,7 +31,10 @@ no background daemons, no third-party code.
   GPU, plus a chart of the average CPU and GPU temperature over the last 1 to 60 minutes. Hover
   over a group's sensor count to see every sensor behind it, or open **All Sensors…** for the
   full list. Sensors get readable names (Performance cores 3, Battery, SSD…): best guesses from
-  their SMC keys, since Apple doesn't publish them.
+  their SMC keys, since Apple doesn't publish them. Readings are coloured on a five-step scale:
+  blue below 45 °C, cyan to 60 °C, amber to 80 °C, orange to 95 °C and red from 95 °C, where
+  profiles go to full speed. Each step is also darker than the last, so they read apart
+  without relying on colour alone.
 - **History:** export the last hour as CSV, or keep a daily log file in
   `~/Library/Logs/ThermoTune` with CPU and GPU average and hottest, fan speeds, thermal pressure
   and the active profile.

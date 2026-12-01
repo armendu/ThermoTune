@@ -5,14 +5,9 @@ struct AboutSettings: View {
         Form {
             Section {
                 HStack(spacing: 16) {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(LinearGradient(colors: [.cyan, .blue], startPoint: .top, endPoint: .bottom))
+                    Image(nsImage: NSApp.applicationIconImage)
+                        .resizable()
                         .frame(width: 64, height: 64)
-                        .overlay {
-                            Image(systemName: "fan.fill")
-                                .font(.system(size: 30, weight: .medium))
-                                .foregroundStyle(.white)
-                        }
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(AppInfo.name)

@@ -4,6 +4,19 @@ Every pull request raises the version (`make bump`) and adds a section here for 
 `development` is merged into `main`, the release takes every section since the last release as
 its notes.
 
+## 0.1.11 (2026-12-01)
+
+* ThermoTune has an app icon: a five-blade fan inside a temperature gauge. It replaces the
+  generic icon in the Dock, Finder and Settings › About.
+* Temperatures are coloured on a five-step scale instead of green, orange and red: blue below
+  45 °C, cyan to 60 °C, amber to 80 °C, orange to 95 °C and red from 95 °C. Each step is darker
+  than the one below it, so they can be told apart without colour vision, and the light-mode
+  colours are easier to read on white.
+* The app's accent is a cool cyan. The chart draws the CPU in it and the GPU in violet, a fan on
+  Max is tinted orange, and the thermal pressure badge uses the same scale as the temperatures.
+  As with any Mac app, the accent shows only when System Settings › Appearance has the
+  multicolour accent chosen.
+
 ## 0.1.10 (2026-11-05)
 
 * With no profile running, finding the fan unlock on with no fan in manual mode now waits 25

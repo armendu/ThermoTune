@@ -10,12 +10,25 @@ extension Double {
     var rpm: String { self < 1 ? String(localized: "Off") : "\(Int(rounded()).formatted()) RPM" }
 }
 
+/// The thermal scale in Assets.xcassets. Each step is darker than the one below it as well as a
+/// different hue, so the steps still read apart without colour vision; the light-appearance values
+/// keep 4.5:1 on white.
 extension Color {
+    static let thermalIdle = Color("ThermalIdle")
+    static let thermalCool = Color("ThermalCool")
+    static let thermalWarm = Color("ThermalWarm")
+    static let thermalHot = Color("ThermalHot")
+    /// From 95 °C, where Fixed and Curve profiles go to full speed.
+    static let thermalCritical = Color("ThermalCritical")
+    static let chartGPU = Color("ChartGPU")
+
     static func temperature(_ value: Double) -> Color {
         switch value {
-        case ..<60: return .green
-        case ..<80: return .orange
-        default: return .red
+        case ..<45: return .thermalIdle
+        case ..<60: return .thermalCool
+        case ..<80: return .thermalWarm
+        case ..<95: return .thermalHot
+        default: return .thermalCritical
         }
     }
 }
