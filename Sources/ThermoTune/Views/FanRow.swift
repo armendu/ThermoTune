@@ -60,7 +60,7 @@ struct FanRow: View {
                 }
             } else {
                 ProgressView(value: min(fan.actual, fan.maximum), total: max(fan.maximum, 1))
-                    .tint(mode == .max ? .red : .accentColor)
+                    .tint(mode == .max ? .thermalHot : .accentColor)
                     .help("\(Int(fan.minimum))–\(Int(fan.maximum)) RPM")
             }
 

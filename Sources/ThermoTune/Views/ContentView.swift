@@ -116,10 +116,10 @@ struct ThermalStateBadge: View {
 
     private var color: Color {
         switch state {
-        case .nominal: return .green
-        case .fair: return .yellow
-        case .serious: return .orange
-        default: return .red
+        case .nominal: return .thermalCool
+        case .fair: return .thermalWarm
+        case .serious: return .thermalHot
+        default: return .thermalCritical
         }
     }
 
@@ -307,7 +307,7 @@ private struct TemperatureChart: View {
                     .foregroundStyle(by: .value("Sensor", point.series))
                     .interpolationMethod(.monotone)
             }
-            .chartForegroundStyleScale(["CPU": Color.accentColor, "GPU": Color.purple])
+            .chartForegroundStyleScale(["CPU": Color.accentColor, "GPU": Color.chartGPU])
             .chartYAxis {
                 AxisMarks(position: .leading, values: yAxis.ticks) { value in
                     AxisGridLine()
